@@ -1,0 +1,510 @@
+{% assign editor_mode = request.design_mode %}
+
+<div class="camel-lms">
+
+{% if editor_mode %}
+
+  <div class="lms-editor-wrapper">
+    {% for i in (1..3) %}
+      <section id="b{{ i }}" class="lms-live-block" style="display:block;">
+        <h2 class="lms-block-title">Block {{ i }}</h2>
+
+        {% assign group_value = 'b' | append: i %}
+
+        {% for block in section.blocks %}
+          {% if block.type == 'content' and block.settings.group == group_value %}
+            <div class="lms-clean-content" {{ block.shopify_attributes }}>
+              {{ block.settings.content }}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </section>
+    {% endfor %}
+  </div>
+
+{% else %}
+
+  {% if customer %}
+
+    <div id="employee-check">
+      <h2>Checking employee access...</h2>
+    </div>
+
+    <div id="employee-content" style="display:none;">
+
+      <div class="lms-live-wrapper">
+
+        <header class="lms-header">
+          <h1 class="lms-title">{{ section.settings.title }}</h1>
+          <p class="lms-user-info">
+            Logged in as <strong>{{ customer.first_name }} {{ customer.last_name }}</strong>
+          </p>
+        </header>
+
+        <nav class="lms-nav" aria-label="LMS navigation">
+          <button type="button" onclick="showBlock('b1')">{{ section.settings.nav_b1 }}</button>
+          <button type="button" id="btn2" disabled onclick="showBlock('b2')">{{ section.settings.nav_b2 }}</button>
+          <button type="button" id="btn3" disabled onclick="showBlock('b3')">{{ section.settings.nav_b3 }}</button>
+          <button type="button" id="btnExam" disabled onclick="showBlock('exam')">{{ section.settings.nav_exam }}</button>
+        </nav>
+
+        {% for i in (1..3) %}
+          <section id="b{{ i }}" class="block lms-live-block" style="display:none;">
+            <h2 class="lms-block-title">Block {{ i }}</h2>
+
+            {% assign group_value = 'b' | append: i %}
+
+            {% for block in section.blocks %}
+              {% if block.type == 'content' and block.settings.group == group_value %}
+                <div class="lms-clean-content" {{ block.shopify_attributes }}>
+                  {{ block.settings.content }}
+                </div>
+              {% endif %}
+            {% endfor %}
+
+            <button type="button" class="lms-btn-primary" onclick="completeBlock({{ i }})">
+              Mark Block {{ i }} Complete
+            </button>
+          </section>
+        {% endfor %}
+
+        <section id="exam" class="block lms-live-block" style="display:none;">
+          <h2 class="lms-block-title">{{ section.settings.nav_exam }}</h2>
+
+          {% assign q_index = 0 %}
+
+          {% for block in section.blocks %}
+            {% if block.type == 'question' %}
+              {% assign q_index = q_index | plus: 1 %}
+
+              <fieldset class="lms-question" data-answer="{{ block.settings.correct }}" {{ block.shopify_attributes }}>
+                <legend class="visually-hidden">Question {{ q_index }}</legend>
+
+                <p class="lms-question-text">
+                  <span class="lms-q-number">{{ q_index }}.</span>
+                  {{ block.settings.question }}
+                </p>
+
+                <div class="lms-options">
+                  <label>
+                    <input type="radio" name="q{{ q_index }}" value="a">
+                    <span>{{ block.settings.a }}</span>
+                  </label>
+
+                  <label>
+                    <input type="radio" name="q{{ q_index }}" value="b">
+                    <span>{{ block.settings.b }}</span>
+                  </label>
+
+                  <label>
+                    <input type="radio" name="q{{ q_index }}" value="c">
+                    <span>{{ block.settings.c }}</span>
+                  </label>
+
+                  <label>
+                    <input type="radio" name="q{{ q_index }}" value="d">
+                    <span>{{ block.settings.d }}</span>
+                  </label>
+                </div>
+
+                <div class="evidence hidden lms-evidence">
+                  {% if block.settings.evidence != blank %}
+                    <a href="{{ block.settings.evidence }}" target="_blank">View Evidence</a>
+                  {% endif %}
+                </div>
+              </fieldset>
+            {% endif %}
+          {% endfor %}
+
+          <div id="results" class="lms-results"></div>
+
+          <div class="lms-submit-wrapper" style="margin-top:30px;text-align:center;">
+            <button type="button" class="lms-btn-primary" onclick="submitExam()">
+              Submit Exam
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <div id="employee-denied" style="display:none;">
+  <div class="lms-locked-wrapper">
+    <div class="lms-card">
+      <h2>Access Restricted</h2>
+      <p>Your email is not approved for employee access.</p>
+      <p>Please contact Camel Towing administration if you believe this is an error.</p>
+    </div>
+  </div>
+</div>
+
+  {% else %}
+
+    <div class="lms-locked-wrapper">
+      <div class="lms-card">
+        <h2>Login Required</h2>
+        <p>Please log in with the same email used on your approved application.</p>
+        <a class="lms-btn-secondary" href="/account/login">Login</a>
+      </div>
+    </div>
+
+  {% endif %}
+
+{% endif %}
+
+</div>
+
+<script>
+(function () {
+  const isEditor = {{ editor_mode | json }};
+  const customerEmail = {{ customer.email | json }};
+
+  let progress = {
+    b1: false,
+    b2: false,
+    b3: false,
+    exam: false
+  };
+
+  function getCustomerId() {
+    if (customerEmail) return customerEmail;
+
+    let guestId = localStorage.getItem("lms_guest_id");
+    if (!guestId) {
+      guestId = "guest_" + Math.random().toString(36).substring(2, 10);
+      localStorage.setItem("lms_guest_id", guestId);
+    }
+    return guestId;
+  }
+
+  function hideAllBlocks() {
+    document.querySelectorAll(".block").forEach(function (el) {
+      el.style.display = "none";
+    });
+  }
+
+  window.showBlock = function (id) {
+    hideAllBlocks();
+
+    const el = document.getElementById(id);
+    if (el) el.style.display = "block";
+
+    const status = document.getElementById("lms-status");
+    if (status) status.textContent = "Now viewing " + id;
+  };
+
+  function updateNavigation() {
+    const btn2 = document.getElementById("btn2");
+    const btn3 = document.getElementById("btn3");
+    const btnExam = document.getElementById("btnExam");
+
+    if (btn2) btn2.disabled = !progress.b1;
+    if (btn3) btn3.disabled = !progress.b2;
+    if (btnExam) btnExam.disabled = !progress.b3;
+  }
+
+  async function saveProgress(customerId, block) {
+    try {
+      const res = await fetch("https://camel-lms-api.it-8cf.workers.dev/progress", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customer_id: customerId,
+          block: block,
+          timestamp: new Date().toISOString()
+        })
+      });
+
+      const text = await res.text();
+      if (!res.ok) throw new Error("HTTP " + res.status + " - " + text);
+
+      return true;
+    } catch (err) {
+      console.error("D1 SAVE FAILED:", err);
+      return false;
+    }
+  }
+
+  async function loadProgress() {
+    try {
+      const customerId = getCustomerId();
+
+      const res = await fetch(
+        "https://camel-lms-api.it-8cf.workers.dev/progress?customer_id=" + encodeURIComponent(customerId)
+      );
+
+      const data = await res.json();
+
+      progress = {
+        b1: data.b1 == 1,
+        b2: data.b2 == 1,
+        b3: data.b3 == 1,
+        exam: data.exam == 1
+      };
+
+      updateNavigation();
+    } catch (err) {
+      console.error("LOAD FAILED:", err);
+      updateNavigation();
+    }
+  }
+
+  window.completeBlock = async function (i) {
+    const blockId = "b" + i;
+
+    progress[blockId] = true;
+    updateNavigation();
+
+    await saveProgress(getCustomerId(), blockId);
+
+    const next = "b" + (i + 1);
+    if (document.getElementById(next)) {
+      window.showBlock(next);
+    } else {
+      window.showBlock("exam");
+    }
+  };
+
+  window.submitExam = async function () {
+    const customerId = getCustomerId();
+    const answers = {};
+    let score = 0;
+    let total = 0;
+
+    document.querySelectorAll(".lms-question").forEach(function (q, index) {
+      total++;
+      const qNum = index + 1;
+      const selected = q.querySelector("input[type='radio']:checked");
+      const correct = q.getAttribute("data-answer");
+
+      answers["q" + qNum] = selected ? selected.value : null;
+
+      if (selected && selected.value === correct) {
+        score++;
+      } else {
+        const evidence = q.querySelector(".evidence");
+        if (evidence) evidence.classList.remove("hidden");
+      }
+    });
+
+    const percent = total > 0 ? Math.round((score / total) * 100) : 0;
+    const results = document.getElementById("results");
+
+    if (results) {
+      results.innerHTML = "<h3>Score: " + percent + "%</h3>";
+    }
+
+    try {
+      await fetch("https://camel-lms-api.it-8cf.workers.dev/exam", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customer_id: customerId,
+          answers: answers,
+          score: percent,
+          submitted_at: new Date().toISOString()
+        })
+      });
+    } catch (err) {
+      console.error("Exam submit failed:", err);
+    }
+  };
+
+  function showApproved() {
+    const checkBox = document.getElementById("employee-check");
+    const contentBox = document.getElementById("employee-content");
+    const deniedBox = document.getElementById("employee-denied");
+
+    if (checkBox) checkBox.style.display = "none";
+    if (deniedBox) deniedBox.style.display = "none";
+    if (contentBox) contentBox.style.display = "block";
+
+    loadProgress().then(function () {
+      window.showBlock("b1");
+    });
+  }
+
+  function showDenied() {
+    const checkBox = document.getElementById("employee-check");
+    const contentBox = document.getElementById("employee-content");
+    const deniedBox = document.getElementById("employee-denied");
+
+    if (checkBox) checkBox.style.display = "none";
+    if (contentBox) contentBox.style.display = "none";
+    if (deniedBox) deniedBox.style.display = "block";
+  }
+
+  if (isEditor) return;
+  if (!customerEmail) return;
+
+  const timeout = setTimeout(function () {
+    showDenied();
+  }, 5000);
+
+  fetch("https://approve.cameltowingsales.ca/check-approved", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: customerEmail })
+  })
+    .then(function (res) {
+      return res.json();
+    })
+    .then(function (data) {
+      clearTimeout(timeout);
+
+      if (data && data.approved === true) {
+        showApproved();
+      } else {
+        showDenied();
+      }
+    })
+    .catch(function (err) {
+      clearTimeout(timeout);
+      console.error("Employee approval check failed:", err);
+      showDenied();
+    });
+})();
+</script>
+
+<style>
+.camel-lms {
+  max-width: 960px;
+  margin: 40px auto;
+  font-family: system-ui;
+  color: #1f2933;
+}
+
+.lms-live-block {
+  display: none;
+  background: #fff;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.lms-nav button {
+  margin: 4px;
+  padding: 8px 12px;
+}
+
+.lms-btn-primary {
+  margin-top: 10px;
+  padding: 8px 14px;
+  background: #b91c1c;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+}
+
+.lms-btn-secondary {
+  display: inline-block;
+  padding: 8px 14px;
+  background: #111827;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+.lms-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.lms-locked-wrapper {
+  max-width: 520px;
+  margin: 60px auto;
+}
+
+.lms-clean-content p {
+  margin: 0 0 8px;
+}
+
+.lms-clean-content p:empty {
+  display: none;
+}
+
+.lms-clean-content {
+  white-space: normal;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+
+{% schema %}
+{
+  "name": "Camel LMS PRO+",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Camel LMS PRO+" },
+    { "type": "text", "id": "nav_b1", "label": "Nav label - Block 1", "default": "Block 1" },
+    { "type": "text", "id": "nav_b2", "label": "Nav label - Block 2", "default": "Block 2" },
+    { "type": "text", "id": "nav_b3", "label": "Nav label - Block 3", "default": "Block 3" },
+    { "type": "text", "id": "nav_exam", "label": "Nav label - Final Exam", "default": "Final Exam" },
+    { "type": "text", "id": "cert_title", "label": "Certificate Title", "default": "FIELD READY" },
+    {
+      "type": "textarea",
+      "id": "cert_body",
+      "label": "Certificate Body",
+      "default": "This certifies that the above-named individual has successfully completed the required training."
+    },
+    {
+      "type": "text",
+      "id": "locked_message",
+      "label": "Locked Message",
+      "default": "Restricted: You do not have access to this training."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "content",
+      "name": "Training Content",
+      "settings": [
+        {
+          "type": "select",
+          "id": "group",
+          "label": "Block",
+          "options": [
+            { "value": "b1", "label": "Block 1" },
+            { "value": "b2", "label": "Block 2" },
+            { "value": "b3", "label": "Block 3" }
+          ]
+        },
+        { "type": "richtext", "id": "content", "label": "Content" }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "Exam Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "text", "id": "a", "label": "Answer A" },
+        { "type": "text", "id": "b", "label": "Answer B" },
+        { "type": "text", "id": "c", "label": "Answer C" },
+        { "type": "text", "id": "d", "label": "Answer D" },
+        {
+          "type": "select",
+          "id": "correct",
+          "label": "Correct Answer",
+          "options": [
+            { "value": "a", "label": "A" },
+            { "value": "b", "label": "B" },
+            { "value": "c", "label": "C" },
+            { "value": "d", "label": "D" }
+          ]
+        },
+        { "type": "url", "id": "evidence", "label": "Evidence URL" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Camel LMS PRO+",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,317 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "camel-lms-pro",
+      "blocks": {
+        "content_yAy43F": {
+          "type": "content",
+          "settings": {
+            "group": "b1",
+            "content": "<p><strong>1.1 Saskatchewan Regulatory Baseline</strong></p><ul><li>Licensing Requirements: Operators must hold a valid Class 1 (for units &gt;4,600 kg) or Class 3 license.</li></ul><p>Evidence: SGI Professional Driver’s Handbook, Page 16</p><p><a href=\"https://sgi.sk.ca/documents/37148/138037/pro_driver_handbook.pdf\" target=\"_blank\">SGI Handbook</a></p><ul><li>Move-Over Laws: Drivers must slow to 60 km/h when passing a tow truck with amber lights flashing.</li></ul><p>Evidence: SGI Driver’s Handbook, Traffic Laws</p><p><strong>1.2 Zero-Tolerance Impairment Policy</strong></p><ul><li>Impairment includes alcohol, drugs, fatigue, and stress.</li><li>Drivers must notify Camel Towing of convictions or suspensions.</li></ul>"
+          }
+        },
+        "content_QVzy63": {
+          "type": "content",
+          "settings": {
+            "group": "b2",
+            "content": "<p><strong>2.1 The Energy Wheel Hazard ID</strong></p><p>Workers use the Energy Wheel to identify hazards.</p><p>Evidence: Internal Document - CT Safety Onboarding Plan</p><p></p><p><strong>2.2</strong> SGI Trip Inspections (24-Hour Cycle) ● Requirement: Commercial vehicles over 11,794 kg GVW must be inspected every 24 hours. Evidence: SGI Class 1 Trip Inspection Standards ● Documentation: Reports must follow SGI Schedule 1 requirements.</p><p> Evidence: Saskatchewan Daily Trip Inspection Form </p>"
+          }
+        },
+        "content_UERR9w": {
+          "type": "content",
+          "settings": {
+            "group": "b3",
+            "content": "<p><strong>Video Vault - Heavy Recovery</strong></p><p><a href=\"https://www.youtube.com/watch?v=OXxLh8shMu8\">Winching Techniques</a></p><p><a href=\"https://www.youtube.com/watch?v=l9lN_30St8I\">Safe Towing Procedure</a></p><p><a href=\"https://www.youtube.com/watch?v=tbHln6nQlMs\">SceneSafe Training</a></p>"
+          }
+        },
+        "question_Rg6VLG": {
+          "type": "question",
+          "settings": {
+            "question": "Which SGI licence class is required for units over 4,600 kg?",
+            "a": "Class 5",
+            "b": "Class 1",
+            "c": "Class 3",
+            "d": "Class 4",
+            "correct": "b",
+            "evidence": "https://sgi.sk.ca/documents/37148/138037/pro_driver_handbook.pdf"
+          }
+        },
+        "question_g6QXWF": {
+          "type": "question",
+          "settings": {
+            "question": "How often must a trip inspection be performed?",
+            "a": "Every Tow",
+            "b": "Every 12 Hours",
+            "c": "Every 24 Hours",
+            "d": "Weekly",
+            "correct": "c",
+            "evidence": "https://sgi.sk.ca/pro-driver/-/knowledge_base/pro-drivers/class-1---tractor-trailer-combination-unit-trip-inspection"
+          }
+        },
+        "question_WT4Kae": {
+          "type": "question",
+          "settings": {
+            "question": "A suspended load is what hazard type?",
+            "a": "Motion",
+            "b": "Pressure",
+            "c": "Gravity",
+            "d": "Mechanical",
+            "correct": "c",
+            "evidence": "https://www.cameltowingsales.ca"
+          }
+        },
+        "question_QQr7PY": {
+          "type": "question",
+          "settings": {
+            "question": "Why avoid recovery chains?",
+            "a": "Easier to clean",
+            "b": "Chains can snap",
+            "c": "Not rated",
+            "d": "SGI rule",
+            "correct": "b",
+            "evidence": "https://www.cameltowingsales.ca"
+          }
+        },
+        "question_taLFXQ": {
+          "type": "question",
+          "settings": {
+            "question": "What is personal driving (CRA)?",
+            "a": "Secondary yard",
+            "b": "Client travel",
+            "c": "Home to work",
+            "d": "After hours move",
+            "correct": "c",
+            "evidence": "https://sgi.sk.ca/documents/37148/138037/drivers_handbook.pdf"
+          }
+        },
+        "question_MzaTmq": {
+          "type": "question",
+          "settings": {
+            "question": "Motorists must slow to what speed when passing an amber-flashing tow truck?",
+            "a": "40 km/h",
+            "b": "60 km/h",
+            "c": "80 km/h",
+            "d": "Posted limit minus 20",
+            "correct": "b",
+            "evidence": "https://sgi.sk.ca/documents/37148/138037/drivers_handbook.pdf"
+          }
+        },
+        "question_awgd4Y": {
+          "type": "question",
+          "settings": {
+            "question": "Protocol for a tow line stretched across a highway?",
+            "a": "Proceed quickly",
+            "b": "Night only",
+            "c": "Post flag person and use caution",
+            "d": "Block both lanes",
+            "correct": "c",
+            "evidence": "https://sgi.sk.ca/documents/37148/138037/pro_driver_handbook.pdf"
+          }
+        },
+        "question_Y3rEt9": {
+          "type": "question",
+          "settings": {
+            "question": "\"Hydraulic Lines\" represent which Energy Wheel category?",
+            "a": "Mechanical",
+            "b": "Pressure",
+            "c": "Chemical",
+            "d": "Motion",
+            "correct": "b",
+            "evidence": "https://www.cameltowingsales.ca"
+          }
+        },
+        "question_HzL4xm": {
+          "type": "question",
+          "settings": {
+            "question": "Driver obligation if convicted of a traffic offence?",
+            "a": "Notify at annual review",
+            "b": "Inform Camel Towing promptly",
+            "c": "No notification if off-duty",
+            "d": "Only notify if licence suspended",
+            "correct": "b",
+            "evidence": "https://www.cameltowingsales.ca"
+          }
+        },
+        "question_teTB7r": {
+          "type": "question",
+          "settings": {
+            "question": "Where must bus passengers be moved during recovery on a highway?",
+            "a": "Remain on bus",
+            "b": "Behind recovery unit",
+            "c": "100 feet away from roadway",
+            "d": "Inside recovery truck cab",
+            "correct": "c",
+            "evidence": "https://sgi.sk.ca/documents/37148/138037/pro_driver_handbook.pdf"
+          }
+        },
+        "question_yTpnAb": {
+          "type": "question",
+          "settings": {
+            "question": "Loading an AWD vehicle onto a flatbed?",
+            "a": "Front end lift only",
+            "b": "Tow on own wheels",
+            "c": "Load fully onto bed or use dollies",
+            "d": "Drag without key",
+            "correct": "c",
+            "evidence": "https://www.cameltowingsales.ca"
+          }
+        },
+        "question_zxdJpN": {
+          "type": "question",
+          "settings": {
+            "question": "Why drain air tanks daily in winter?",
+            "a": "Check fuel contamination",
+            "b": "Prevent moisture from freezing and blocking brakes",
+            "c": "Reduce vehicle weight",
+            "d": "Class 5 requirement",
+            "correct": "b",
+            "evidence": "https://sgi.sk.ca/documents/37148/138037/pro_driver_handbook.pdf"
+          }
+        },
+        "question_BcH3X4": {
+          "type": "question",
+          "settings": {
+            "question": "Action if a \"Major Defect\" is found?",
+            "a": "Repair at end of shift",
+            "b": "Continue to first call",
+            "c": "Repair before vehicle is driven",
+            "d": "Only repair if affecting winch",
+            "correct": "c",
+            "evidence": "https://sgi.sk.ca/pro-driver/-/knowledge_base/pro-drivers/class-1---tractor-trailer-combination-unit-trip-inspection"
+          }
+        },
+        "question_krDac8": {
+          "type": "question",
+          "settings": {
+            "question": "First step before engaging a heavy-duty boom?",
+            "a": "Floodlighting",
+            "b": "Disconnect battery",
+            "c": "Extend outriggers on firm ground",
+            "d": "Max idle speed",
+            "correct": "c",
+            "evidence": "https://sgi.sk.ca/documents/37148/138037/pro_driver_handbook.pdf"
+          }
+        },
+        "question_YxYDHr": {
+          "type": "question",
+          "settings": {
+            "question": "Camel Towing impairment policy?",
+            "a": "Allowed if fit",
+            "b": "Zero-tolerance alcohol only",
+            "c": "Zero-tolerance for any impairing condition",
+            "d": "Allowed if not on-call",
+            "correct": "c",
+            "evidence": "https://www.cameltowingsales.ca"
+          }
+        },
+        "question_xcwHNG": {
+          "type": "question",
+          "settings": {
+            "question": "HSE definition of a \"Near-Miss\"?",
+            "a": "Minor damage event",
+            "b": "Mistake ignored",
+            "c": "Learning tool to prevent future accidents",
+            "d": "Grounds for discipline",
+            "correct": "c",
+            "evidence": "https://www.cameltowingsales.ca"
+          }
+        },
+        "question_XVEDb3": {
+          "type": "question",
+          "settings": {
+            "question": "Mandatory PPE for roadside operations?",
+            "a": "Sunglasses and boots",
+            "b": "High-vis, hard hat, gloves, CSA boots",
+            "c": "Vest and hearing protection",
+            "d": "Optional for experienced drivers",
+            "correct": "b",
+            "evidence": "https://publications.saskatchewan.ca/#/products/112399"
+          }
+        },
+        "question_6fwrHN": {
+          "type": "question",
+          "settings": {
+            "question": "A \"Pinch Point\" is classified as?",
+            "a": "Gravity",
+            "b": "Pressure",
+            "c": "Mechanical",
+            "d": "Biological",
+            "correct": "c",
+            "evidence": "https://www.cameltowingsales.ca"
+          }
+        },
+        "question_CVkfah": {
+          "type": "question",
+          "settings": {
+            "question": "Maximum \"On-Duty\" hours in a single day?",
+            "a": "12 hours",
+            "b": "14 hours",
+            "c": "16 hours",
+            "d": "No limit for emergency",
+            "correct": "b",
+            "evidence": "https://sgi.sk.ca/documents/37148/138037/pro_driver_handbook.pdf"
+          }
+        },
+        "question_WqDJkd": {
+          "type": "question",
+          "settings": {
+            "question": "Action for personal use of company truck?",
+            "a": "Drive at night",
+            "b": "Reimburse standby charge",
+            "c": "Keep logbook and reimburse fuel",
+            "d": "Tax-free benefit",
+            "correct": "c",
+            "evidence": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships/business-expenses/motor-vehicle-expenses/motor-vehicle-records.html"
+          }
+        }
+      },
+      "block_order": [
+        "content_yAy43F",
+        "content_QVzy63",
+        "content_UERR9w",
+        "question_Rg6VLG",
+        "question_g6QXWF",
+        "question_WT4Kae",
+        "question_QQr7PY",
+        "question_taLFXQ",
+        "question_MzaTmq",
+        "question_awgd4Y",
+        "question_Y3rEt9",
+        "question_HzL4xm",
+        "question_teTB7r",
+        "question_yTpnAb",
+        "question_zxdJpN",
+        "question_BcH3X4",
+        "question_krDac8",
+        "question_YxYDHr",
+        "question_xcwHNG",
+        "question_XVEDb3",
+        "question_6fwrHN",
+        "question_CVkfah",
+        "question_WqDJkd"
+      ],
+      "settings": {
+        "title": "Camel Towing – LMS Onboarding",
+        "nav_b1": "Orientation",
+        "nav_b2": "Safety Training",
+        "nav_b3": "Equipment Training",
+        "nav_exam": "Final Exam",
+        "cert_title": "FIELD READY",
+        "cert_body": "This certifies that the above-named individual has successfully completed the required training.",
+        "locked_message": "Restricted: You do not have access to this training."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
